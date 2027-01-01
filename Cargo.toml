@@ -1,0 +1,21 @@
+[package]
+name = "eikopixel-py"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Ribose Inc. <open.source@ribose.com>"]
+license = "BSD-2-Clause"
+description = "Python bindings for eikopixel: the Eikogram Pixel Model format-free raster surface"
+repository = "https://github.com/eikopixel/eikopixel-py"
+publish = false
+
+[lib]
+name = "eikopixel"
+crate-type = ["cdylib"]
+
+[dependencies]
+# PyO3 0.30 with the stable ABI (abi3-py310): one wheel per platform serves
+# every CPython from 3.10.
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py310"] }
+# The raster super-model is the published eikopixel crate (from eikopixel/eikopixel).
+eikopixel = "0.2.0"
