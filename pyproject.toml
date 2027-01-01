@@ -1,0 +1,38 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "eikopixel"
+# Keep in sync with Cargo.toml (the extension reports CARGO_PKG_VERSION as
+# eikopixel.__version__).
+version = "0.1.0"
+description = "Python bindings for eikopixel: the Eikogram Pixel Model format-free raster surface"
+readme = "README.md"
+license = { text = "BSD-2-Clause" }
+requires-python = ">=3.10"
+authors = [{ name = "Ribose Inc.", email = "open.source@ribose.com" }]
+keywords = ["raster", "image", "pixel", "surface", "eikopixel"]
+classifiers = [
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/eikopixel/eikopixel-py"
+Source = "https://github.com/eikopixel/eikopixel-py"
+Engine = "https://github.com/eikopixel/eikopixel"
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+module-name = "eikopixel"
+# Mixed Rust/Python layout: `python/eikopixel/` carries the package
+# `__init__.py`, the PEP 561 stub `__init__.pyi` and `py.typed`; maturin
+# adds the compiled extension inside the package.
+python-source = "python"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
